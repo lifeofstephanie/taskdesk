@@ -16,7 +16,9 @@ import { uiLocale, useT } from "./i18n.ts";
 
 type Join = { kind: "desktop" | "phone"; code: string; expires: string; qr?: string };
 
-export function NetworkPage({ flash }: { flash: (text: string) => void }) {
+/** `addPhone`: make a phone's join code at once (⇧I and the sidebar's Phone app · Connect on a server without the
+ *  Phone app page, #1372); `onAddPhone` says it was taken, so opening Places later shows no new code. */
+export function NetworkPage({ flash, addPhone = false, onAddPhone }: { flash: (text: string) => void; addPhone?: boolean; onAddPhone?: () => void }) {
   const tr = useT();
   const [devices, setDevices] = useState<MeshDevice[] | null>(null);
   const [join, setJoin] = useState<Join | null>(null);
@@ -42,6 +44,11 @@ export function NetworkPage({ flash }: { flash: (text: string) => void }) {
       setError((e as Error).message);
     }
   }, [flash, tr]);
+  useEffect(() => {
+    if (!addPhone) return;
+    onAddPhone?.();
+    void add("phone");
+  }, [addPhone]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
