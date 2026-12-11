@@ -119,3 +119,25 @@ test('the pages: English as before, German in German', () => {
   assert.match(pages.de.setup, /Einrichtungs-Token erstellen/);
   assert.doesNotMatch(pages.de.setup, /Make a setup token/);
 });
+
+// keysUsed sees only literals passed to L()/h(): text a page's own script puts together, or a template string in
+// main.cjs, never reaches it. The setup page's line about a server this app created and the menu items and dialogs
+// about it were English in German that way.
+test('the setup page script builds no English text of its own: its words come in translated', () => {
+  const html = (url) => decodeURIComponent(url.slice(url.indexOf(',') + 1));
+  const made = { mode: 'watch', token: 'tdc1_x', view: { phase: 'running', steps: [], server: {}, log: [], checks: {} }, made: { providerName: 'Hetzner', name: 'taskdesk', ip: '192.0.2.10', price: '€8.49' } };
+  const script = html(setupPage(made)).split('<script>')[1];
+  const english = [...script.matchAll(/'([A-Z][a-z]+ [a-z][^']*)'/g)].map((m) => m[1]);
+  assert.deepEqual(english, []);
+  const de = both(() => html(setupPage(made))).de;
+  assert.match(de, /"madeAt":"Erstellt bei \{provider\}"/);
+  assert.match(de, /"madeDelete":"Zum Löschen später: „Diesen Server löschen“ im Menü der App\."/);
+});
+
+test('main.cjs: menu items, dialogs and notifications go through L(), no English template of their own', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'main.cjs'), 'utf8');
+  const raw = [...src.matchAll(/\b(?:label|message|detail|title|body):\s*(['"`])([A-Z][a-z]+ [a-z][^'"`]*)\1?/g)].map((m) => m[2]);
+  assert.deepEqual(raw, []);
+  const buttons = [...src.matchAll(/\bbuttons:\s*\[\s*['"`]/g)].map((m) => src.slice(m.index, m.index + 60));
+  assert.deepEqual(buttons, []);
+});

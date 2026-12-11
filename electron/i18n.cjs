@@ -288,6 +288,35 @@ const DE = {
     'Die Einrichtungsseite auf der Website zeigt dasselbe. Das Token steht im Teil nach #, den nie ein Server sieht.',
   'Copy the link': 'Link kopieren',
   'Stop watching': 'Nicht mehr verfolgen',
+  // The setup watch's notification when the window is not in front (main.cjs onJoin)
+  'Your Taskdesk server is ready': 'Dein Taskdesk-Server ist bereit',
+  'Taskdesk asks once, then joins it.': 'Taskdesk fragt einmal nach und tritt dann bei.',
+  'Open Taskdesk to join it.': 'Öffne Taskdesk, um beizutreten.',
+  // A server this app created (main.cjs: cloudItems, askCreated, createdNotice; the setup page's line under its title)
+  'Created at {provider}': 'Erstellt bei {provider}',
+  'as {name}': 'als {name}',
+  '{price} a month': '{price} im Monat',
+  'To delete it later: Delete This Server in the app’s menu.': 'Zum Löschen später: „Diesen Server löschen“ im Menü der App.',
+  'Server at {provider} Not Joined ({server})…': 'Server bei {provider} nicht beigetreten ({server}) …',
+  'Unfinished Server Creation at {provider}…': 'Unfertige Servererstellung bei {provider} …',
+  'Delete This Server at {provider}…': 'Diesen Server bei {provider} löschen …',
+  'Open {provider}': '{provider} öffnen',
+  'Delete this server at {provider}?': 'Diesen Server bei {provider} löschen?',
+  'Taskdesk does not delete it for you. This opens the server “{server}” in {provider}’s console, where you delete it. Everything on it (tasks, files, sign-ins) goes with it, and {provider} stops billing it.':
+    'Taskdesk löscht ihn nicht für dich. Das öffnet den Server „{server}“ in der Konsole von {provider}, wo du ihn löschst. Alles darauf (Aufgaben, Dateien, Anmeldungen) geht mit, und {provider} berechnet ihn nicht mehr.',
+  'I deleted it': 'Ich habe ihn gelöscht',
+  'A server Taskdesk created at {provider} is not joined: {server}': 'Taskdesk hat bei {provider} einen Server erstellt, dem dieser Computer noch nicht beigetreten ist: {server}',
+  'Created {time}, id {id}. {provider} bills it until you delete it. Join it from the setup page, or delete it in {provider}’s console.':
+    'Erstellt {time}, ID {id}. {provider} berechnet ihn, bis du ihn löschst. Tritt ihm über die Einrichtungsseite bei oder lösche ihn in der Konsole von {provider}.',
+  'Its setup script “Taskdesk setup …” (it holds a setup token) may still be in your Hostinger account: delete it under VPS › Settings › Post-install scripts.':
+    'Sein Einrichtungsskript „Taskdesk setup …“ (es enthält ein Einrichtungs-Token) ist vielleicht noch in deinem Hostinger-Konto: Lösche es unter VPS › Settings › Post-install scripts.',
+  'Yes, it is deleted': 'Ja, er ist gelöscht',
+  'Forget the server {server} at {provider}?': 'Den Server {server} bei {provider} vergessen?',
+  'Only when you deleted it in the console: Taskdesk then stops reminding you of it.': 'Nur wenn du ihn in der Konsole gelöscht hast: Taskdesk erinnert dich dann nicht mehr daran.',
+  'Open Create my server': '„Meinen Server erstellen“ öffnen',
+  'A server creation at {provider} did not finish': 'Eine Servererstellung bei {provider} wurde nicht abgeschlossen',
+  'It may have made a server that {provider} bills. Create my server checks for it first with a {provider} token and never makes a second one; or check {provider}’s console.':
+    'Dabei ist vielleicht ein Server entstanden, den {provider} berechnet. „Meinen Server erstellen“ sucht zuerst mit einem {provider}-Token danach und erstellt nie einen zweiten; oder sieh in der Konsole von {provider} nach.',
   'Server {where}': 'Server {where}',
   reachable: 'erreichbar',
   'not reachable': 'nicht erreichbar',

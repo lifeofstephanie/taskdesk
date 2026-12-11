@@ -16,6 +16,7 @@ function setupPage(model) {
     server: L('Server {where}'), reachable: L('reachable'), unreachable: L('not reachable'), checking: L('checking'),
     open: L('Open {ports} in the firewall in front of the server ({name}):'), join: L('Join {host}'), joinNow: L('Join now'),
     joining: L('Joining…'), until: L('valid until {time}'),
+    madeAt: L('Created at {provider}'), madeAs: L('as {name}'), madePrice: L('{price} a month'), madeDelete: L('To delete it later: Delete This Server in the app’s menu.'),
   }).replace(/</g, '\\u003c');
   const html = `<!doctype html><html lang="${getLang()}"><head><meta charset="utf-8"><title>${h('Taskdesk · Set up a new server')}</title><style>
   :root { --bg:#fafaf8; --ink:#2b2724; --muted:#857d76; --line:#e7e3de; --soft:#f1eeea; --accent:#d97757; --ok:#5b9a6b; --bad:#c2554a; --btn:#2b2724; --btnink:#fafaf8; }
@@ -138,7 +139,7 @@ function setupPage(model) {
     $('tcloud').setAttribute('aria-pressed', String(tab === 'cloud')); $('tbash').setAttribute('aria-pressed', String(tab === 'bash'));
     $('ud').hidden = !m.cloud || !!m.made;
     $('made').hidden = !m.made;
-    if (m.made) $('made').textContent = 'Created at ' + m.made.providerName + (m.made.name ? ' as ' + m.made.name : '') + (m.made.ip ? ' · ' + m.made.ip : '') + (m.made.price ? ' · ' + m.made.price + ' a month' : '') + '. To delete it later: Delete This Server in the app’s menu.';
+    if (m.made) $('made').textContent = W.madeAt.replace('{provider}', m.made.providerName) + (m.made.name ? ' ' + W.madeAs.replace('{name}', m.made.name) : '') + (m.made.ip ? ' · ' + m.made.ip : '') + (m.made.price ? ' · ' + W.madePrice.replace('{price}', m.made.price) : '') + '. ' + W.madeDelete;
   }
   window.tdSetup = (next) => { const first = m.mode !== next.mode; m = next; render(); if (first && m.mode === 'watch') $('ud').open = !!m.fresh; };
   $('new').onclick = () => go('new');
