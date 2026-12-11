@@ -141,3 +141,37 @@ test('main.cjs: menu items, dialogs and notifications go through L(), no English
   const buttons = [...src.matchAll(/\bbuttons:\s*\[\s*['"`]/g)].map((m) => src.slice(m.index, m.index + 60));
   assert.deepEqual(buttons, []);
 });
+
+test('the setup page: every title, body and step label viewOf writes is one of its translated words', () => {
+  const claim = require('./setupclaim.cjs');
+  const { VIEW_WORDS, STOPPED } = require('./setuppage.cjs');
+  const words = new Set(VIEW_WORDS);
+  for (const k of [...VIEW_WORDS, STOPPED]) assert.notEqual(i18n.tr('de', k), k, `German for ${k}`);
+  const now = 1_800_000_000_000;
+  const base = { v: 1, id: 'x', steps: [], server: { meshHost: 'h.example.com' }, current: 'a line the server wrote' };
+  const join = { code: 'taskdesk://join?control=https%3A%2F%2Fh.example.com&target=taskdesk.mesh.internal%3A80&key=k', until: now + 60_000 };
+  const views = [
+    claim.viewOf(null),
+    claim.viewOf(base, { now, ended: 'tampered' }),
+    claim.viewOf(base, { now, ended: 'gone' }),
+    claim.viewOf({ ...base, expired: true }, { now }),
+    claim.viewOf({ ...base, joined: true }, { now }),
+    claim.viewOf({ ...base, join }, { now }),
+    claim.viewOf({ ...base, join: { ...join, until: now - 1 } }, { now }),
+  ];
+  for (const v of views) {
+    assert.ok(words.has(v.title), v.title);
+    assert.ok(words.has(v.body), v.body);
+  }
+  // The server's own lines (the current step, a stop reason, an old release's note) are not the app's words.
+  const running = claim.viewOf(base, { now });
+  assert.ok(words.has(running.title) && running.body === 'a line the server wrote');
+  assert.equal(claim.viewOf({ ...base, noReport: 'too old' }, { now }).body, 'too old');
+  for (const s of claim.STEPS) {
+    assert.ok(words.has(s.label), s.label);
+    const v = claim.viewOf({ ...base, steps: [{ id: s.id, status: 'failed', text: 'apt broke' }] }, { now });
+    assert.equal(v.title, STOPPED.replace('{what}', s.label));
+    assert.equal(v.body, 'apt broke');
+  }
+  assert.ok(words.has(claim.viewOf({ ...base, noReport: 'too old' }, { now }).title));
+});
